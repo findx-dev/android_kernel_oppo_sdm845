@@ -7,14 +7,19 @@
 
 enum{
     HW_VERSION__UNKNOWN,
-    HW_VERSION__10,		//EVB
-    HW_VERSION__11,		//T0
-    HW_VERSION__12,		//EVT-1
-    HW_VERSION__13,		//EVT-2
-    HW_VERSION__14,		//DVT-1
-    HW_VERSION__15,		//DVT-2
-    HW_VERSION__16,		//PVT
-    HW_VERSION__17,		//MP
+    HW_VERSION__10 = 8,		//EVB
+    HW_VERSION__11 = 16,		//T0
+    HW_VERSION__12 = 24,		//EVT-1
+    HW_VERSION__13 = 25,		//EVT-2
+    HW_VERSION__14 = 32,		//DVT-1
+    HW_VERSION__15 = 33,		//DVT-2
+    HW_VERSION__16 = 40,		//PVT
+    HW_VERSION__17 = 48,		//MP
+    HW_VERSION__18 = 49,
+    HW_VERSION__19 = 50,
+    HW_VERSION__20 = 51,
+    HW_VERSION__21 = 52,
+    HW_VERSION__22 = 53,
     HW_VERSION_MAX,
 };
 
