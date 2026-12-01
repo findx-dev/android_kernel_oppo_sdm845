@@ -1592,8 +1592,7 @@
 				pins = "gpio31";
 				drive-strength = <2>;
 				input-enable;
-				// bias-pull-up; /* PULL UP */
-				bias-disable;
+				bias-pull-up; /* PULL UP */
 			};
 		};
 
@@ -1606,10 +1605,8 @@
 			config {
 				pins = "gpio31";
 				drive-strength = <2>;
-				// output-low;
-				// bias-pull-down; /* PULL DOWN */
-				input-enable;
-				bias-disable;
+				output-low;
+				bias-pull-down; /* PULL DOWN */
 			};
 		};
 
