@@ -74,3 +74,173 @@
 		drive-strength = <6>; /* 6 MA */
 	};
 };
+
+&pmi8998_charger {
+	qcom,usb-icl-ua = <2000000>;
+	qcom,fcc-max-ua = <2000000>;
+	qcom,hvdcp-disable;
+	qcom,pm8998chg-vadc = <&pm8998_vadc>;
+	qcom,pm8998usbtemp-vadc = <&pm8998_vadc>;
+	qcom,float-option = <1>;
+
+	qcom,input_current_charger_ma = <2000>;
+	qcom,input_current_usb_ma = <500>;
+	qcom,input_current_cdp_ma = <1500>;
+
+	qcom,input_current_led_ma_high = <1200>;
+	qcom,led_high_bat_decidegc = <380>;
+
+	qcom,input_current_led_ma_warm = <1500>;
+	qcom,led_warm_bat_decidegc = <350>;
+
+	qcom,input_current_led_ma_normal = <2000>;
+
+	qcom,input_current_camera_ma = <1200>;
+	qcom,iterm-disabled = <0>;
+	qcom,iterm-ma = <195>;
+	qcom,recharge-mv = <100>;
+	qcom,batt_capacity_mah = <3730>; /*typical capacity*/
+
+	qcom,removed_bat_decidegc = <190>;  /*<-19C*/
+
+	qcom,cold_bat_decidegc = <20>;  /*-3C~0C*/
+	qcom,temp_cold_vfloat_mv = <3980>;
+	qcom,temp_cold_fastchg_current_ma = <330>;
+
+	qcom,little_cold_bat_decidegc = <0>;	/*0C~5C*/
+	qcom,temp_little_cold_vfloat_mv = <4385>;
+	qcom,temp_little_cold_fastchg_current_ma_high = <1700>;
+	qcom,temp_little_cold_fastchg_current_ma_low = <1000>;
+	qcom,temp_little_cold_fastchg_current_ma = <515>;
+
+	qcom,cool_bat_decidegc = <50>;	/*5C~12C*/
+	qcom,temp_cool_vfloat_mv = <4385>;
+	qcom,temp_cool_fastchg_current_ma_high = <2100>;
+	qcom,temp_cool_fastchg_current_ma_low = <1700>;
+
+	qcom,little_cool_bat_decidegc = <120>;	/*12C~16C*/
+	qcom,temp_little_cool_vfloat_mv = <4385>;
+	qcom,temp_little_cool_fastchg_current_ma = <2100>;
+
+	qcom,normal_bat_decidegc = <160>;	/*16C~45C*/
+	qcom,temp_normal_fastchg_current_ma = <2100>;
+	qcom,temp_normal_vfloat_mv_normalchg = <4400>;
+	qcom,temp_normal_vfloat_mv_voocchg = <4400>;
+
+	qcom,warm_bat_decidegc = <480>;		/*45C~53C*/ /*8pin Bat Vooc project need add 3 degree C*/
+	qcom,temp_warm_vfloat_mv = <4130>;
+	qcom,temp_warm_fastchg_current_ma = <1000>;
+
+	qcom,hot_bat_decidegc = <530>;
+
+	qcom,non_standard_vfloat_mv = <3980>;
+	qcom,non_standard_fastchg_current_ma = <512>;
+
+	qcom,short_c_bat_cv_mv = <4330>;
+	qcom,short_c_bat_vfloat_mv = <3800>;
+	qcom,short_c_bat_fastchg_current_ma = <512>;
+
+	qcom,cold_vfloat_sw_limit = <3930>;
+	qcom,little_cold_vfloat_sw_limit = <4330>;
+	qcom,cool_vfloat_sw_limit = <4330>;
+	qcom,little_cool_vfloat_sw_limit = <4330>;
+	qcom,normal_vfloat_sw_limit = <4330>;
+	qcom,warm_vfloat_sw_limit = <4070>;
+	qcom,non_standard_vfloat_sw_limit = <3930>;
+	qcom,short_c_bat_vfloat_sw_limit = <3750>;
+
+	qcom,max_chg_time_sec = <36000>;
+	qcom,charger_hv_thr = <5800>;
+	qcom,charger_lv_thr = <3400>;
+	qcom,vbatt_full_thr = <4400>;
+	qcom,vbatt_hv_thr = <4500>;
+
+	qcom,vfloat_step_mv = <8>;
+	qcom,non_standard_vfloat_over_sw_limit = <3990>;
+	qcom,cold_vfloat_over_sw_limit = <3990>;
+	qcom,little_cold_vfloat_over_sw_limit = <4390>;
+	qcom,cool_vfloat_over_sw_limit = <4390>;
+	qcom,little_cool_vfloat_over_sw_limit = <4390>;
+	qcom,normal_vfloat_over_sw_limit = <4390>;
+	qcom,warm_vfloat_over_sw_limit = <4130>;
+
+	qcom,vbatt_power_off = <3300>;
+	qcom,vbatt_soc_1 = <3410>;
+	qcom,vooc_project = <1>;
+	qcom,vbatt_num = <1>;
+	qcom,iterm_fastchg_ma = <270>;
+	qcom,temp_normal_vfloat_fastchg_mv = <4400>;
+
+	qcom,normal_vterm_hw_inc = <18>;
+	qcom,non_normal_vterm_hw_inc = <18>;
+
+	qcom,offset_temp = <30>;
+
+	qcom,default_iterm_ma = <195>;
+	qcom,default_temp_normal_fastchg_current_ma = <2100>;
+	qcom,default_normal_vfloat_sw_limit = <4330>;
+	qcom,default_temp_normal_vfloat_mv = <4400>;
+	qcom,default_normal_vfloat_over_sw_limit = <4390>;
+
+	qcom,default_temp_little_cool_fastchg_current_ma = <2100>;
+	qcom,default_little_cool_vfloat_sw_limit = <4330>;
+	qcom,default_temp_little_cool_vfloat_mv = <4385>;
+	qcom,default_little_cool_vfloat_over_sw_limit = <4390>;
+
+	qcom,check_batt_full_by_sw;
+	qcom,external_gauge;
+	qcom,chg_ctrl_by_lcd;
+	qcom,chg_ctrl_by_camera;
+	qcom,sw_vfloat_over_protect_enable;
+
+	qcom,chargerid_switch-gpio = <&tlmm 37 0x00>;
+	qcom,ccdetect-gpio = <&tlmm 31 0x00>;
+	qcom,ship-gpio = <&tlmm 12 0x00>;
+	qcom,shortc-gpio = <&tlmm 103 0x00>;
+	qcom,dischg-gpio = <&pm8998_gpios 19 0x00>;
+	pinctrl-names = "default",
+		"chargerid_switch_active", "chargerid_switch_sleep", "chargerid_switch_default",
+		"ccdetect_active", "ccdetect_sleep",
+		"ship_active", "ship_sleep",
+		"shortc_active",
+		"dischg_enable", "dischg_disable",
+		"qupv3_se9_2uart_outputlow", "qupv3_se9_2uart_default";
+	pinctrl-0 = <&gpio12_adc_default>;
+	pinctrl-1 = <&chargerid_switch_active>;
+	pinctrl-2 = <&chargerid_switch_sleep>;
+	pinctrl-3 = <&chargerid_switch_default>;
+	pinctrl-4 = <&ccdetect_active>;
+	pinctrl-5 = <&ccdetect_sleep>;
+	pinctrl-6 = <&ship_active>;
+	pinctrl-7 = <&ship_sleep>;
+	pinctrl-8 = <&shortc_active>;
+	pinctrl-9 = <&dischg_enable>;
+	pinctrl-10 = <&dischg_disable>;
+	pinctrl-11 = <&qupv3_se9_2uart_outputlow>;
+	pinctrl-12 = <&qupv3_se9_2uart_default>;
+};
+
+&qusb_phy0 {
+	qcom,qusb-phy-init-seq-new =
+		/* <value reg_offset> */
+		<0x23 0x210 /* PWR_CTRL1 */
+		0x03 0x04  /* PLL_ANALOG_CONTROLS_TWO */
+		0x7c 0x18c /* PLL_CLOCK_INVERTERS */
+		0x80 0x2c  /* PLL_CMODE */
+		0x0a 0x184 /* PLL_LOCK_DELAY */
+		0x19 0xb4  /* PLL_DIGITAL_TIMERS_TWO */
+		0x40 0x194 /* PLL_BIAS_CONTROL_1 */
+		//0x20 0x198 /* PLL_BIAS_CONTROL_2 */
+		0x1a 0x198 /* PLL_BIAS_CONTROL_2 */
+		0x21 0x214 /* PWR_CTRL2 */
+		0x08 0x220 /* IMP_CTRL1 */
+		0x58 0x224 /* IMP_CTRL2 */
+		//0x45 0x240 /* TUNE1 */
+		0x43 0x240 /* TUNE1 */
+		0x29 0x244 /* TUNE2 */
+		0xca 0x248 /* TUNE3 */
+		0x04 0x24c /* TUNE4 */
+		0x03 0x250 /* TUNE5 */
+		0x00 0x23c /* CHG_CTRL2 */
+		0x22 0x210>; /* PWR_CTRL1 */
+};

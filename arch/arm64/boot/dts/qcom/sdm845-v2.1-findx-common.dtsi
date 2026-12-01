@@ -645,28 +645,6 @@
 		0x03 0x250 /* TUNE5 */
 		0x00 0x23c /* CHG_CTRL2 */
 		0x22 0x210>; /* PWR_CTRL1 */
-	qcom,qusb-phy-init-seq-new =
-		/* <value reg_offset> */
-		<0x23 0x210 /* PWR_CTRL1 */
-		0x03 0x04  /* PLL_ANALOG_CONTROLS_TWO */
-		0x7c 0x18c /* PLL_CLOCK_INVERTERS */
-		0x80 0x2c  /* PLL_CMODE */
-		0x0a 0x184 /* PLL_LOCK_DELAY */
-		0x19 0xb4  /* PLL_DIGITAL_TIMERS_TWO */
-		0x40 0x194 /* PLL_BIAS_CONTROL_1 */
-		//0x20 0x198 /* PLL_BIAS_CONTROL_2 */
-		0x1a 0x198 /* PLL_BIAS_CONTROL_2 */
-		0x21 0x214 /* PWR_CTRL2 */
-		0x08 0x220 /* IMP_CTRL1 */
-		0x58 0x224 /* IMP_CTRL2 */
-		//0x45 0x240 /* TUNE1 */
-		0x43 0x240 /* TUNE1 */
-		0x29 0x244 /* TUNE2 */
-		0xca 0x248 /* TUNE3 */
-		0x04 0x24c /* TUNE4 */
-		0x03 0x250 /* TUNE5 */
-		0x00 0x23c /* CHG_CTRL2 */
-		0x22 0x210>; /* PWR_CTRL1 */
 	qcom,qusb-phy-oppo-host-init-seq =
 		/* <value reg_offset> */
 		<0x23 0x210 /* PWR_CTRL1 */
@@ -837,6 +815,81 @@
 		pins = "gpio21";
 		function = "normal";
 		bias-high-impedance;
+	};
+
+	gpio12_adc_default: gpio12_adc_default {
+		pins = "gpio12";
+		function = "normal";
+		bias-high-impedance;
+	};
+};
+
+/* Charger */
+&pm8998_vadc {
+	chan@16 {
+		label = "gpio12_adc";
+		reg = <0x16>;
+		qcom,decimation = <2>;
+		qcom,pre-div-channel-scaling = <0>;
+		qcom,calibration-type = "absolute";
+		qcom,scale-function = <0>;
+		qcom,hw-settle-time = <2>;
+		qcom,fast-avg-setup = <0>;
+	};
+
+	chan@52 {
+		label = "gpio8_adc";
+		reg = <0x52>;
+		qcom,decimation = <2>;
+		qcom,pre-div-channel-scaling = <0>;
+		qcom,calibration-type = "absolute";
+		qcom,scale-function = <0>;
+		qcom,hw-settle-time = <2>;
+		qcom,fast-avg-setup = <0>;
+	};
+};
+
+&pmi8998_charger {
+	/delete-property/ qcom,wipower-max-uw;
+	/delete-property/ qcom,auto-recharge-soc;
+	/delete-property/ qcom,suspend-input-on-debug-batt;
+};
+
+&pmi8998_pdphy {
+	vbus-supply = <&smb2_vbus>;
+};
+
+&pmi8998_fg {
+	status = "disabled";
+};
+
+&bcl_sensor {
+	status = "disabled";
+};
+
+&thermal_zones {
+	ibat-high {
+		status = "disabled";
+	};
+
+	ibat-vhigh {
+		status = "disabled";
+	};
+
+	vbat {
+		status = "disabled";
+	};
+
+	vbat_low {
+		status = "disabled";
+	};
+
+	vbat_too_low {
+		status = "disabled";
+	};
+
+	soc {
+		status = "disabled";
 	};
 };
 
