@@ -656,7 +656,8 @@ static bool cam_sensor_is_mx6300(struct cam_sensor_ctrl_t *s_ctrl)
 		s_ctrl->sensordata->slave_info.sensor_id == 0x6300;
 }
 
-static int cam_sensor_mx6300_get_stream_mode(void *arg, int *mode)
+static int cam_sensor_mx6300_get_stream_mode(struct cam_sensor_ctrl_t *s_ctrl,
+	void *arg, int *mode)
 {
 	int rc;
 	uintptr_t packet_ptr;
@@ -690,9 +691,25 @@ static int cam_sensor_mx6300_get_stream_mode(void *arg, int *mode)
 	if (rc < 0)
 		return rc;
 
-	if ((packet->header.op_code & 0xFFFFFF) !=
-		CAM_SENSOR_PACKET_OPCODE_SENSOR_CONFIG ||
-		!packet->num_cmd_buf)
+	/*
+	 * The MX6300 is programmed by its own driver, so only the resolution
+	 * packet carries information we need. Per-frame packets still have to
+	 * be reported to the request manager, or it never applies requests.
+	 */
+	switch (packet->header.op_code & 0xFFFFFF) {
+	case CAM_SENSOR_PACKET_OPCODE_SENSOR_CONFIG:
+		break;
+	case CAM_SENSOR_PACKET_OPCODE_SENSOR_UPDATE:
+	case CAM_SENSOR_PACKET_OPCODE_SENSOR_NOP:
+		if ((s_ctrl->sensor_state != CAM_SENSOR_INIT) &&
+			(s_ctrl->sensor_state != CAM_SENSOR_ACQUIRE))
+			cam_sensor_update_req_mgr(s_ctrl, packet);
+		return 1;
+	default:
+		return 1;
+	}
+
+	if (!packet->num_cmd_buf)
 		return -EINVAL;
 
 	cmd_desc = (struct cam_cmd_buf_desc *)((uint8_t *)&packet->payload +
@@ -766,9 +783,11 @@ static int cam_sensor_mx6300_driver_cmd(struct cam_sensor_ctrl_t *s_ctrl,
 			s_ctrl->sensor_state = CAM_SENSOR_ACQUIRE;
 		return rc;
 	case CAM_CONFIG_DEV:
-		rc = cam_sensor_mx6300_get_stream_mode(cmd, &mode);
+		rc = cam_sensor_mx6300_get_stream_mode(s_ctrl, cmd, &mode);
 		if (rc < 0)
 			return rc;
+		if (rc > 0)
+			return 0;
 		return cam_sensor_ctl_mxmodule(MX_MSG_CONFIG, mode);
 	default:
 		return -EOPNOTSUPP;
