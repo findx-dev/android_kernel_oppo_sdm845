@@ -47,9 +47,14 @@ static int cam_csiphy_notify_secure_mode(struct csiphy_device *csiphy_dev,
 	 */
 	result = scm_call2(SCM_SIP_FNID(SCM_SVC_CAMERASS, SECURE_SYSCALL_ID_2),
 		&desc);
-	if (result == -EOPNOTSUPP) {
+	if (result) {
+		/*
+		 * Some secure camera firmware rejects call 7 with other errors
+		 * than -EOPNOTSUPP and only implements call 6.
+		 */
+		CAM_DBG(CAM_CSIPHY, "SCM call 7 failed: %d, fallback to 6",
+			result);
 		desc.args[1] = csiphy_dev->soc_info.index;
-		CAM_ERR(CAM_CSIPHY, "SCM CALL 7 not supported fallback to 6");
 		result = scm_call2(SCM_SIP_FNID(SCM_SVC_CAMERASS,
 						SECURE_SYSCALL_ID), &desc);
 	}
