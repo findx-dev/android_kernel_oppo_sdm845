@@ -8437,6 +8437,7 @@ static enum power_supply_property smb2_batt_props[] = {
 	POWER_SUPPLY_PROP_CHARGE_CONTROL_LIMIT,
 	POWER_SUPPLY_PROP_CHARGE_COUNTER,
 	POWER_SUPPLY_PROP_CHARGE_FULL,
+	POWER_SUPPLY_PROP_CHARGE_FULL_DESIGN,
 	POWER_SUPPLY_PROP_CYCLE_COUNT,
 	POWER_SUPPLY_PROP_FCC_STEPPER_ENABLE,
 #ifdef CONFIG_OPLUS_SHORT_HW_CHECK
@@ -8557,6 +8558,12 @@ static int smb2_batt_get_prop(struct power_supply *psy,
 		val->intval = g_oplus_chip->ui_soc * g_oplus_chip->batt_capacity_mah * 1000 / 100;
 		break;
 	case POWER_SUPPLY_PROP_CHARGE_FULL:
+		if (g_oplus_chip->batt_fcc > 0)
+			val->intval = g_oplus_chip->batt_fcc * 1000;
+		else
+			val->intval = g_oplus_chip->batt_capacity_mah * 1000;
+		break;
+	case POWER_SUPPLY_PROP_CHARGE_FULL_DESIGN:
 		val->intval = g_oplus_chip->batt_capacity_mah * 1000;
 		break;
 #else
